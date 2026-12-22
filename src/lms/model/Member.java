@@ -9,7 +9,7 @@ public class Member implements Comparable<Member> {
     public Member(String memberId, String name, int maxBorrowLimit) {
         setMemberId(memberId);
         setName(name);
-        setMaxBorrowLimit(maxBorrowLimit);
+        this.maxBorrowLimit = maxBorrowLimit;
         this.borrowedCount = 0;
     }
 
@@ -50,15 +50,12 @@ public class Member implements Comparable<Member> {
         this.borrowedCount = borrowedCount;
     }
 
-    public void setMaxBorrowLimit(int maxBorrowLimit) {
-        if (maxBorrowLimit <= 0) {
-            throw new IllegalArgumentException("Max borrow limit must be greater than 0");
-        }
-        this.maxBorrowLimit = maxBorrowLimit;
-    }
-
     public void incrementBorrowedCount() {
         setBorrowedCount(this.borrowedCount + 1);
+    }
+
+    public void decrementBorrowedCount() {
+        setBorrowedCount(this.borrowedCount - 1);
     }
 
     @Override
