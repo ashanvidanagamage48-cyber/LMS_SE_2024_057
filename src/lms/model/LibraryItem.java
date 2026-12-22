@@ -26,10 +26,6 @@ public abstract class LibraryItem implements Loanable {
         return isBorrowed;
     }
 
-    public Member getBorrower() {
-        return borrower;
-    }
-
     public void setId(String id) {
         if (id == null || id.isBlank()) {
             throw new IllegalArgumentException("Id cannot be blank");
@@ -66,6 +62,10 @@ public abstract class LibraryItem implements Loanable {
         borrower.decrementBorrowedCount();
         borrower = null;
         isBorrowed = false;
+    }
+
+    public Member getBorrower() {
+        return borrower;
     }
 
     public abstract double calculateLateFee(int daysLate);
