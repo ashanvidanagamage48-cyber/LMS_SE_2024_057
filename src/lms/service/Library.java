@@ -20,21 +20,27 @@ public class Library {
 
     public void addItem(LibraryItem item) {
         items.add(item);
-        System.out.println("Added via addItem(LibraryItem): " + item.getTitle());
     }
 
     public void addItem(Book book) {
         items.add(book);
-        System.out.println("Added via addItem(Book): " + book.getTitle());
     }
 
     public void addItem(DVD dvd) {
         items.add(dvd);
-        System.out.println("Added via addItem(DVD): " + dvd.getTitle());
     }
 
     public void addMember(Member member) {
         members.add(member);
+    }
+
+    public boolean hasItem(String itemId) {
+        for (LibraryItem i : items) {
+            if (i.getId().equals(itemId)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void printAllLateFees(int daysLate) {
