@@ -1,42 +1,54 @@
 package lms.model;
 
-public class Book {
-    private String title;
-    private String author;
-    private String isbn;
-    private boolean isBorrowed;
+import java.util.Objects;
 
-    public Book(String title, String author, String isbn) {
-        setTitle(title);
+public class Book extends LibraryItem {
+    private static final double DAILY_LATE_FEE = 1.0;
+
+    private String author;
+
+    public Book(String id, String title, String author) {
+        super(id, title);
         setAuthor(author);
-        setIsbn(isbn);
-        this.isBorrowed = false;
     }
 
-    public String getTitle() { return title; }
-    public String getAuthor() { return author; }
-    public String getIsbn() { return isbn; }
-    public boolean isBorrowed() { return isBorrowed; }
-
-    public void setTitle(String title) {
-        if (title == null || title.isBlank()) throw new IllegalArgumentException("Title cannot be blank");
-        this.title = title;
+    public String getAuthor() {
+        return author;
     }
 
     public void setAuthor(String author) {
-        if (author == null || author.isBlank()) throw new IllegalArgumentException("Author cannot be blank");
-        this.author = author;
+        if (author == null || author.isBlank()) {
+            throw new IllegalArgumentException("Author cannot be blank");
+        }
+        this.author = author.trim();
     }
 
-    public void setIsbn(String isbn) {
-        if (isbn == null || isbn.isBlank()) throw new IllegalArgumentException("ISBN cannot be blank");
-        this.isbn = isbn;
+    @Override
+    public double calculateLateFee(int daysLate) {
+        if (daysLate < 0) {
+            throw new IllegalArgumentException("Days late cannot be negative");
+        }
+        return daysLate * DAILY_LATE_FEE;
     }
-
-    public void setBorrowed(boolean borrowed) { this.isBorrowed = borrowed; }
 
     @Override
     public String toString() {
-        return "Book{title='" + title + "', author='" + author + "', isbn='" + isbn + "', borrowed=" + isBorrowed + "}";
+        return "Book{id='" + getId() + "', title='" + getTitle() + "', author='" + author + "'}";
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof Book other)) {
+            return false;
+        }
+        return Objects.equals(getId(), other.getId());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getId());
     }
 }
