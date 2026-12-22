@@ -58,6 +58,21 @@ public class LoanDAO {
         return result;
     }
 
+    /** Loans still out that were borrowed more than {@code days} days ago (ISO strings sort correctly). */
+    public int countOverdue(int days) {
+        String sql = "SELECT COUNT(*) FROM loans WHERE returned_at IS NULL AND borrowed_at < ?";
+        try (Connection con = Database.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, LocalDateTime.now().minusDays(days).toString());
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("Could not count overdue loans", e);
+        }
+    }
+
     /** A JOIN across three tables: rows of {borrowed, item title, member name, returned}. */
     public List<String[]> history() {
         String sql = "SELECT l.borrowed_at, i.title, m.name, l.returned_at "
