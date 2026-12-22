@@ -6,14 +6,4 @@ public class Student extends Member {
     public Student(String memberId, String name) {
         super(memberId, name, STUDENT_BORROW_LIMIT);
     }
-
-    public boolean canBorrowMore() {
-        return getBorrowedCount() < getMaxBorrowLimit();
-    }
-
-    @Override
-    public String toString() {
-        return "Student{id='" + getMemberId() + "', name='" + getName()
-                + "', borrowedCount=" + getBorrowedCount() + ", limit=" + getMaxBorrowLimit() + "}";
-    }
 }

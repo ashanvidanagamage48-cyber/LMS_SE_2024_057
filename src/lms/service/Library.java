@@ -6,18 +6,14 @@ import lms.model.LibraryItem;
 import lms.model.Member;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Objects;
 
 public class Library {
+
     private final List<LibraryItem> items = new ArrayList<>();
     private final List<Member> members = new ArrayList<>();
 
     public void printAllLateFees(int daysLate) {
-        if (daysLate < 0) {
-            throw new IllegalArgumentException("Days late cannot be negative");
-        }
         System.out.println("--- Late fees if " + daysLate + " day(s) late ---");
         for (LibraryItem item : items) {
             System.out.println(item.getTitle() + ": " + item.calculateLateFee(daysLate));
@@ -25,34 +21,29 @@ public class Library {
     }
 
     public void addItem(LibraryItem item) {
-        LibraryItem validItem = Objects.requireNonNull(item, "Item cannot be null");
-        items.add(validItem);
-        System.out.println("Added via addItem(LibraryItem): " + validItem.getTitle());
+        items.add(item);
+        System.out.println("Added via addItem(LibraryItem): " + item.getTitle());
     }
 
     public void addItem(Book book) {
-        Book validBook = Objects.requireNonNull(book, "Book cannot be null");
-        items.add(validBook);
-        System.out.println("Added via addItem(Book) - extra step: logging to 'new arrivals': " + validBook.getTitle());
+        items.add(book);
+        System.out.println("Added via addItem(Book) - extra step: logging to 'new arrivals': " + book.getTitle());
     }
 
     public void addItem(DVD dvd) {
-        DVD validDvd = Objects.requireNonNull(dvd, "DVD cannot be null");
-        items.add(validDvd);
-        System.out.println("Added via addItem(DVD) - extra step: checking disc condition: " + validDvd.getTitle());
+        items.add(dvd);
+        System.out.println("Added via addItem(DVD) - extra step: checking disc condition: " + dvd.getTitle());
     }
 
     public void addMember(Member member) {
-        Member validMember = Objects.requireNonNull(member, "Member cannot be null");
-        members.add(validMember);
+        members.add(member);
     }
 
     public void streamIfPossible(LibraryItem item) {
-        LibraryItem validItem = Objects.requireNonNull(item, "Item cannot be null");
-        if (validItem instanceof DVD dvd) {
+        if (item instanceof DVD dvd) {
             System.out.println("Streaming \"" + dvd.getTitle() + "\" (" + dvd.getDurationMinutes() + " min)...");
         } else {
-            System.out.println(validItem.getTitle() + " cannot be streamed - it isn't a DVD.");
+            System.out.println(item.getTitle() + " cannot be streamed - it isn't a DVD.");
         }
     }
 
@@ -65,16 +56,16 @@ public class Library {
 
     public void listMembers() {
         System.out.println("--- Registered members ---");
-        for (Member member : members) {
-            System.out.println(member);
+        for (Member m : members) {
+            System.out.println(m);
         }
     }
 
     public List<LibraryItem> getItems() {
-        return Collections.unmodifiableList(items);
+        return items;
     }
 
     public List<Member> getMembers() {
-        return Collections.unmodifiableList(members);
+        return members;
     }
 }
